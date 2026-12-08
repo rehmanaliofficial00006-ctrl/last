@@ -1,0 +1,16 @@
+# Abdul MD — Quick Start & Admin Guide
+
+1. Install dependencies:
+   npm install
+2. Copy `.env.example` to `.env` (or configure Railway Variables) and set:
+   - `OWNER_MENU_PASSWORD` (strong password: 10+ chars with uppercase, lowercase, and number/symbol)
+   - `DATA_DIR=/data` (on Railway, mount a persistent Volume at `/data`)
+   - `ABDUL_API_URL` and `ABDUL_API_KEY` (matching `API_KEYS` on ABDUL X TECH APIs)
+3. Start the bot:
+   npm start
+4. Open your web portals:
+   - `/`       — Public 3D Pairing Portal (can be toggled ON/OFF inside `/admin`)
+   - `/admin`  — Full Admin Control Panel (Pairing, Servers, Users, WA Broadcast, Branding, APIs, System, Updates, .env, Tickets & Alerts)
+   - `/status` — Public Bot & Server Status Page
+
+Note: Telegram admin bot has been fully removed and migrated into `/admin`.

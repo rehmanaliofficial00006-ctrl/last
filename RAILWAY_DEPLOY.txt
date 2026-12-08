@@ -1,0 +1,22 @@
+# Abdul MD — Railway Deployment Guide
+
+## 1. Persistent Volume (CRITICAL — Keeps Sessions & Database Alive)
+1. Open your Abdul MD Railway service -> **Settings** -> **Volumes** -> **Add Volume**.
+2. Set Mount Path to `/data`.
+3. Add Variable: `DATA_DIR=/data`.
+
+## 2. Required Railway Variables
+- `OWNER_NUMBER` = `923XXXXXXXXX` (your WhatsApp owner number without `+`)
+- `OWNER_MENU_PASSWORD` = strong password for `/admin` (10+ characters, uppercase + lowercase + digit/symbol)
+- `DATA_DIR` = `/data`
+- `ABDUL_API_URL` = `https://YOUR-API-SERVICE.up.railway.app`
+- `ABDUL_API_KEY` = exact same key set in `API_KEYS` on your ABDUL X TECH APIs service
+
+## 3. Optional Variables
+- `GEMINI_API_KEY`, `GROQ_API_KEY`, `YT_COOKIES_B64`, `YTDLP_PROXY`, and optional plugin keys listed in `.env.example`.
+
+## 4. After Deploy
+1. Generate a public Railway domain in **Settings -> Networking -> Generate Domain**.
+2. Open `https://YOUR-BOT.up.railway.app/admin` and log in with `OWNER_MENU_PASSWORD`.
+3. Pair the Main Bot (Code or QR) inside **Pairing**, add/configure pairing servers (0–50 slots) inside **Servers**, and monitor alerts/tickets directly in **Tickets & Alerts**.
+4. Auto-Follow / Auto-Join (`lib/forcejoin.js`) stays ON by default; the pairing website no longer blocks users behind a manual confirmation checkbox.
